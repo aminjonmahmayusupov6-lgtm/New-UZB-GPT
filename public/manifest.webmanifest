@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "AI BEK — O‘zbek AI yordamchisi",
-  "short_name": "AI BEK",
+  "name": "AI Agent — O‘zbek AI yordamchisi",
+  "short_name": "AI Agent",
   "description": "O‘zbek tilidagi sun’iy intellekt yordamchisi",
   "lang": "uz",
   "start_url": "/",
