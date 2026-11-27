@@ -1,8 +1,8 @@
 {
-  "name": "ai-bek",
+  "name": "ai-agent",
   "version": "1.0.1",
   "private": true,
-  "description": "AI BEK Uzbek AI chat powered by Google Gemini",
+  "description": "AI Agent — o‘zbek tilidagi Gemini sun’iy intellekt yordamchisi",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
