@@ -2,10 +2,10 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="description" content="AI BEK — o‘zbek tilidagi sun’iy intellekt yordamchisi.">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AI BEK">
+<meta name="theme-color" content="#101827"><meta name="description" content="AI Agent — o‘zbek tilidagi sun’iy intellekt yordamchisi.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AI Agent">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon.svg">
-<title>AI BEK</title>
+<title>AI Agent</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#eef3ff;font:16px system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
 .app{width:min(820px,100%);height:100dvh;display:flex;flex-direction:column;padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
@@ -20,11 +20,11 @@ button{border:0;border-radius:13px;padding:0 16px;background:#3675ed;color:white
 #attach{flex:none;padding:0 13px;background:#1b2a42;border:1px solid #30415d;font-size:22px}#imagePreview{display:flex;align-items:center;gap:10px;padding:8px 0;color:#9fb0ca;font-size:12px}#imagePreview[hidden]{display:none}#imagePreview img{width:58px;height:58px;object-fit:cover;border-radius:9px}#removeImage{padding:7px 10px;background:#29384e}#install{display:none;background:#1b2a42;border:1px solid #45638d;padding:9px 12px;border-radius:12px;color:#eef3ff;font-weight:600}
 </style></head>
 <body><main class="app">
-<header><h1>🤖 AI BEK</h1><p>O‘zbek tilidagi sun’iy intellekt yordamchisi · 🌐 Internet qidiruvi yoqilgan</p></header>
-<section id="messages" aria-live="polite"><div class="msg assistant">Assalomu alaykum! Men AI BEK. Internetdan ham ma’lumot qidirib, manbalarini ko‘rsataman. Sizga qanday yordam beray?</div></section>
+<header><h1>🤖 AI Agent</h1><p>O‘zbek tilidagi sun’iy intellekt yordamchisi · 🌐 Internet qidiruvi yoqilgan</p></header>
+<section id="messages" aria-live="polite"><div class="msg assistant">Assalomu alaykum! Men AI Agent. Internetdan ham ma’lumot qidirib, manbalarini ko‘rsataman. Sizga qanday yordam beray?</div></section>
 <div class="tools"><button type="button" id="imageToggle">🎨 Rasm yaratish</button><button type="button" id="mic">🎙 Ovoz bilan yozish</button><button type="button" id="speak">🔊 Ovozli javob: yoqish</button><button type="button" id="install">📲 Ilovani o‘rnatish</button></div>
-<section class="image-panel" id="imagePanel" hidden><form id="imageForm"><input id="imagePrompt" maxlength="700" placeholder="Qanday rasm yaratilsin?" aria-label="Rasm tavsifi"><button id="imageSend" type="submit">Rasm yaratish</button></form><div class="hint" id="imageStatus">Kuniga 10 ta rasm. Limit brauzer foydalanuvchisi bo‘yicha hisoblanadi.</div><img id="generatedImage" alt="AI BEK yaratgan rasm" hidden></section>
-<div id="imagePreview" hidden><img id="previewThumb" alt="Tanlangan rasm"><span id="previewName"></span><button type="button" id="removeImage">✕</button></div><form id="form"><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><button type="button" id="attach" aria-label="Rasm biriktirish" title="Rasm yuborish">📎</button><input id="input" autocomplete="off" placeholder="AI BEK ga xabar yozing..." aria-label="Xabar"><button id="send">Yuborish</button></form>
+<section class="image-panel" id="imagePanel" hidden><form id="imageForm"><input id="imagePrompt" maxlength="700" placeholder="Qanday rasm yaratilsin?" aria-label="Rasm tavsifi"><button id="imageSend" type="submit">Rasm yaratish</button></form><div class="hint" id="imageStatus">Kuniga 10 ta rasm. Limit brauzer foydalanuvchisi bo‘yicha hisoblanadi.</div><img id="generatedImage" alt="AI Agent yaratgan rasm" hidden></section>
+<div id="imagePreview" hidden><img id="previewThumb" alt="Tanlangan rasm"><span id="previewName"></span><button type="button" id="removeImage">✕</button></div><form id="form"><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><button type="button" id="attach" aria-label="Rasm biriktirish" title="Rasm yuborish">📎</button><input id="input" autocomplete="off" placeholder="AI Agent ga xabar yozing..." aria-label="Xabar"><button id="send">Yuborish</button></form>
 <div class="hint">Internet qidiruvi xabaringizga mos natijalarni topishga harakat qiladi. Ovozli yozish brauzer qo‘llab-quvvatlashiga bog‘liq.</div>
 </main>
 <script>
@@ -33,7 +33,7 @@ const history=[];let voiceReply=false;let installPrompt=null;let selectedImage=n
 const imagePanel=document.querySelector("#imagePanel"),imageForm=document.querySelector("#imageForm"),imagePrompt=document.querySelector("#imagePrompt"),imageSend=document.querySelector("#imageSend"),imageStatus=document.querySelector("#imageStatus"),generatedImage=document.querySelector("#generatedImage");
 let lastImageUrl=null;
 document.querySelector("#imageToggle").onclick=()=>{imagePanel.hidden=!imagePanel.hidden;if(!imagePanel.hidden)imagePrompt.focus()};
-imageForm.addEventListener("submit",async e=>{e.preventDefault();const prompt=imagePrompt.value.trim();if(!prompt)return;imageSend.disabled=true;imageStatus.textContent="AI BEK rasm yaratmoqda...";generatedImage.hidden=true;
+imageForm.addEventListener("submit",async e=>{e.preventDefault();const prompt=imagePrompt.value.trim();if(!prompt)return;imageSend.disabled=true;imageStatus.textContent="AI Agent rasm yaratmoqda...";generatedImage.hidden=true;
 try{const response=await fetch("/api/image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
 if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.error||"Rasm yaratilmadi")}
 const blob=await response.blob();if(lastImageUrl)URL.revokeObjectURL(lastImageUrl);lastImageUrl=URL.createObjectURL(blob);generatedImage.src=lastImageUrl;generatedImage.hidden=false;imageStatus.textContent="Tayyor! Bugun yana "+response.headers.get("X-Images-Remaining")+" ta rasm yaratishingiz mumkin.";
@@ -41,13 +41,13 @@ const blob=await response.blob();if(lastImageUrl)URL.revokeObjectURL(lastImageUr
 
 function add(text,role){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
 function addSources(sources){if(!Array.isArray(sources)||!sources.length)return;const wrap=document.createElement("div");wrap.className="sources";const label=document.createElement("strong");label.textContent="🌐 Internet manbalari";wrap.appendChild(label);sources.forEach(source=>{try{const url=new URL(source.url);if(!["http:","https:"].includes(url.protocol))return;const a=document.createElement("a");a.href=url.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="↗ "+(source.title||url.hostname);wrap.appendChild(a)}catch{}});if(wrap.children.length>1)messages.appendChild(wrap);messages.scrollTop=messages.scrollHeight}
-form.addEventListener("submit",async e=>{e.preventDefault();const message=input.value.trim();if(!message&&!selectedImage)return;input.value="";add(message||"Rasm yuborildi","user");if(selectedImage){const shown=document.createElement("img");shown.src=selectedImageUrl;shown.alt="Yuborilgan rasm";shown.style.cssText="max-width:75%;max-height:220px;object-fit:contain;border-radius:12px;align-self:flex-end";messages.appendChild(shown)}send.disabled=true;const wait=add("AI BEK xabaringizni ko‘rib chiqmoqda...","assistant");
+form.addEventListener("submit",async e=>{e.preventDefault();const message=input.value.trim();if(!message&&!selectedImage)return;input.value="";add(message||"Rasm yuborildi","user");if(selectedImage){const shown=document.createElement("img");shown.src=selectedImageUrl;shown.alt="Yuborilgan rasm";shown.style.cssText="max-width:75%;max-height:220px;object-fit:contain;border-radius:12px;align-self:flex-end";messages.appendChild(shown)}send.disabled=true;const wait=add("AI Agent xabaringizni ko‘rib chiqmoqda...","assistant");
 try{let image=null;if(selectedImage){image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(selectedImage)})}const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:message||"Ushbu rasmni tahlil qiling.",history,image})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Xatolik");wait.textContent=data.reply;addSources(data.sources);history.push({role:"user",content:message},{role:"assistant",content:data.reply});if(voiceReply&&"speechSynthesis"in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(data.reply))}}
 catch(err){wait.textContent="Xatolik: "+err.message}finally{if(selectedImage){selectedImage=null;imageFile.value="";imagePreview.hidden=true;if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null}send.disabled=false;input.focus()}});
 document.querySelector("#speak").onclick=()=>{voiceReply=!voiceReply;document.querySelector("#speak").textContent="🔊 Ovozli javob: "+(voiceReply?"yoqilgan":"o‘chirilgan")};
 document.querySelector("#mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add("Bu brauzer ovozli yozishni qo‘llab-quvvatlamaydi.","assistant");return}const rec=new SR();rec.lang="uz-UZ";rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};rec.onerror=()=>add("Ovoz aniqlanmadi. Qayta urinib ko‘ring.","assistant");rec.start()};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;document.querySelector("#install").style.display="inline-block"});
 document.querySelector("#install").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.querySelector("#install").style.display="none"});
-window.addEventListener("appinstalled",()=>{document.querySelector("#install").style.display="none";add("AI BEK ilovasi o‘rnatildi!","assistant")});
+window.addEventListener("appinstalled",()=>{document.querySelector("#install").style.display="none";add("AI Agent ilovasi o‘rnatildi!","assistant")});
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("SW:",err)))}
 </script></body></html>
