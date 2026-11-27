@@ -2,7 +2,7 @@
   "name": "ai-bek",
   "version": "1.0.1",
   "private": true,
-  "description": "AI BEK Uzbek AI chat powered by Cohere",
+  "description": "AI BEK Uzbek AI chat powered by Google Gemini",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
